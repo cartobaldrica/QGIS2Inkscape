@@ -343,11 +343,11 @@ class QGIS2Inkscape(inkex.EffectExtension):
                     newGroup.set('fill-rule','nonzero')
                     styleGroup.append(newGroup)
             #move children to styles
+            temp = 0
             for child in group.getchildren():
                 if child.tag_name != 'g':
                     style = child.style
                     #for text elements, set id to text content
-                    temp = 0
                     if child.tag_name == 'text':
                         try: 
                             child.set('id',child.get_text())
