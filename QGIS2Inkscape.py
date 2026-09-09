@@ -347,8 +347,13 @@ class QGIS2Inkscape(inkex.EffectExtension):
                 if child.tag_name != 'g':
                     style = child.style
                     #for text elements, set id to text content
+                    temp = 0
                     if child.tag_name == 'text':
-                        child.set('id',child.get_text())
+                        try: 
+                            child.set('id',child.get_text())
+                        except:
+                            child.set('id',child.get_text() + "_" + str(temp))
+                            temp += 1
                     if style in styles:
                         f = styles.index(style)
                         styleGroup[f].add(child)
