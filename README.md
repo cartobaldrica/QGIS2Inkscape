@@ -53,13 +53,16 @@ Nope! A raster image will export without issue.
 __Where can I put my QGIS2Inkscape feature ideas?__
 Create a "new issue" on Github! I'll get to it (eventually). If it's out of scope, I'll try to recommend alternatives.
 
+__Can Inkscape Export in CYMK for print?__
+Yes! Sort of. Inkscape's native format is SVG, which is designed for digital viewing. SVGs will therefore always be in RGB. However, you can set a CYMK color profile for your document in Inkscape. To do so, go to File > Document Properties > Color, and under selected color profiles, add "Generic CYMK". From there, you will need to export your document as a PDF so the CMYK color profile is embedded. Make sure you're editing colors using CYMK values, or some of colors may be out of gamut!
+
 <br>
 
 ***
 
 ### License
 
-Copyright (C) 2025 CartoBaldrica
+Copyright (C) 2026 CartoBaldrica
 
 This program is free software; you can redistribute it and/or modify it under the terms of the GNU General Public License as published by the Free Software Foundation; either version 2 of the License, or any later version.
 
