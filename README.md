@@ -30,9 +30,12 @@ __Rename__ label layers in the layers panel with their text content.
 ![Text](./img/text.jpg)
 
 ### Installing
+
 1. Download the [QGIS2Inkscape](QGIS2Inkscape.zip) library ZIP file, and unzip the QGIS2Inkscape folder.
 2. Open Inkscape.
-3. In Settings > System > User extensions, determine where Inkscape extensions are housed. Open that folder.
+3. Determine where extension files are stored.
+    - (Mac) Inkscape > Settings > System > User extensions. Open that folder.
+    - (Windows/Linux) Edit > Preferences > System > User extensions. Open that folder.
 4. Copy the QGIS2Inkscape folder into the extensions folder.
 5. Restart Inkscape.
 6. The QGIS2Inkscape extension can now be found in Extensions > QGIS2Inkscape. YOU'RE READY!
@@ -42,13 +45,32 @@ __Rename__ label layers in the layers panel with their text content.
 2. Create a layout using your QGIS map.
 3. Once your layout has been created, select "Export Map as SVG"
 4. In the "SVG Export Options" window, select the following settings. 
+    - Export map layers as SVG groups
+    - Always export as vectors
+    - Simplify geometries to reduce output file size
+    - Always Export Text as Text Objects
 ![Export Options](./img/export_options.jpg)
 5. Open the resulting SVG in Inkscape.
 6. Select and run the QGIS2Inkscape extension!
+7. You're good to go! If you run into any errors, please create a "new issue" here on Github.
+
+### Inkscape Cartography Tips
+(This is a living list that I will continue updating)
+
+__Labeling along paths__
+<br>
+You can place a label along a path by selecting both the text object (the label) and the path, then selecting _Text > Put on Path_. Unlike Illustrator, when you place a label along a path in Inkscape, both the text object and the path are stored as separate objects. While this can be annoying, I find clean layer organization can make things easier. I typically do one of two things:
+1. Group each text object and its accompanying path.
+2. Group all text objects together, and all paths together. 
+
+More information about Put on Path can be found in the official [Inkscape documentation](https://inkscape-manuals.readthedocs.io/en/latest/putting-text-on-path.html).
 
 ### FAQ
 __I have a raster layer, will that cause any problems?__
 Nope! A raster image will export without issue.
+
+__Does this plugin work for SVGs exported from ArcGIS Pro?__
+Not currently, though this might be a feature added in the future. 
 
 __Where can I put my QGIS2Inkscape feature ideas?__
 Create a "new issue" on Github! I'll get to it (eventually). If it's out of scope, I'll try to recommend alternatives.
