@@ -200,12 +200,13 @@ class QGIS2Inkscape(inkex.EffectExtension):
             inheritable_attrs = ["fill", "stroke", "opacity", "stroke-width", "stroke-dasharray", 
                                "stroke-linecap", "stroke-linejoin", "fill-opacity", "stroke-opacity",
                                "font-family", "font-size", "font-weight", "font-style"]
-            
+            temp = 0
             for attr in inheritable_attrs:
-                attr_value = group_node.get(attr)
+                attr_value = group_node.get(attr) 
                 if attr_value and attr not in group_style:
                     try:
                         group_style[attr] = attr_value
+                        temp += 1
                     except:
                         print("invalid style")
             
@@ -351,8 +352,10 @@ class QGIS2Inkscape(inkex.EffectExtension):
                     if child.tag_name == 'text':
                         try: 
                             child.set('id',child.get_text())
+                            child.set('inkscape:label',child.get_text())
                         except:
                             child.set('id',child.get_text() + "_" + str(temp))
+                            child.set('inkscape:label',child.get_text())
                             temp += 1
                     if style in styles:
                         f = styles.index(style)
@@ -366,7 +369,7 @@ class QGIS2Inkscape(inkex.EffectExtension):
                     l2 = list(styles[i+1].items())
                     unique_to_style = [item for item in l1 if item not in l2]
                     #set the differences in style to the group label
-                    styleGroup[i].set('id',','.join(map(str,unique_to_style)))
+                    styleGroup[i].set('id',','.join(map(str,unique_to_style)) + '_' + str(i))
                     styleGroup[i].set('inkscape:label',','.join(map(str,unique_to_style)))
                 else: 
                     l1 = list(styles[i].items())
